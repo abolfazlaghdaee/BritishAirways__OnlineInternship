@@ -1,0 +1,32 @@
+{
+  "name": "britishairways-onlineinternship",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "node --check server/server.mjs && node --check server/service.mjs && node --check server/data.mjs && node --check server/model.mjs && node --check server/csv.mjs && node --check module.mjs && node --check scripts/build.mjs",
+    "test": "python3 -m unittest discover -s tests",
+    "start": "node dist/server.mjs"
+  },
+  "dependencies": {
+    "@prisma/composer": "0.40.0",
+    "@prisma/composer-prisma-cloud": "0.40.0",
+    "@prisma/orm-postgres": "8.0.0-rc.25",
+    "effect": "4.1.4",
+    "pg": "^8.22.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.20.0",
+    "prisma": "8.0.0-rc.35"
+  },
+  "overrides": {
+    "@effect/platform-bun": "4.1.4",
+    "@effect/platform-node": "4.1.4",
+    "@effect/platform-node-shared": "4.1.4",
+    "effect": "4.1.4"
+  }
+}
